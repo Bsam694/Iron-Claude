@@ -1,0 +1,31 @@
+
+name: Build IronCloud Mod
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Extract project
+        run: unzip -q IronCloud.zip
+
+      - name: Build mod
+        working-directory: IronCloud
+        run: gradle build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: IronCloud-Mod
+          path: IronCloud/build/libs/*.jar
